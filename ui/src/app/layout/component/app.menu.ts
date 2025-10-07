@@ -112,6 +112,74 @@ export class AppMenu {
                         label: 'Договора',
                         icon: 'pi pi-fw pi-credit-card',
                         routerLink: ['/pages/contracts']
+                    },
+
+                    {
+                        label: '📥 Приход ТМЦ',
+                        icon: 'pi pi-download',
+                        items: [
+                            {
+                                label: 'Ввод данных',
+                                icon: 'pi pi-fw pi-sign-in',
+                                routerLink: ['/pages/goods-receipt/from']
+                            },
+                            {
+                                label: 'Табличный реестр',
+                                icon: 'pi pi-fw pi-table',
+                                routerLink: ['/pages/goods-receipt/catalog']
+                            },
+                            {
+                                label: 'Документы прихода',
+                                icon: 'pi pi-list',
+                                routerLink: ['/pages/goods-receipt']
+                            },
+                            {
+                                label: 'Создать документ',
+                                icon: 'pi pi-plus',
+                                routerLink: ['/pages/goods-receipt/create']
+                            }
+                        ]
+                    },
+                    {
+                        label: '🚚 Отгрузка ТМЦ',
+                        icon: 'pi pi-truck',
+                        items: [
+                            {
+                                label: 'Ввод данных',
+                                icon: 'pi pi-fw pi-sign-out',
+                                routerLink: ['/pages/goods-shipment/from']
+                            },
+                            {
+                                label: 'Табличный реестр',
+                                icon: 'pi pi-fw pi-table',
+                                routerLink: ['/pages/goods-shipment/catalog']
+                            },
+                            {
+                                label: 'Документы отгрузки',
+                                icon: 'pi pi-list',
+                                routerLink: ['/pages/goods-shipment']
+                            },
+                            {
+                                label: 'Создать документ',
+                                icon: 'pi pi-plus',
+                                routerLink: ['/pages/goods-shipment/create']
+                            }
+                        ]
+                    },
+                    {
+                        label: 'Внутреннее перемещение',
+                        icon: 'pi pi-refresh',
+                        routerLink: ['/pages/internal-transfer']
+                    },
+                    {
+                        label: 'Комплектация',
+                        icon: 'pi pi-box',
+                        routerLink: ['/pages/assembly']
+                    },
+                    {
+                        label: 'Разукомплектация',
+                        icon: 'pi pi-box',
+                        routerLink: ['/pages/disassembly']
                     }
                 ]
             },

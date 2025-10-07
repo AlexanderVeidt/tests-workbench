@@ -1,0 +1,28 @@
+<div class="card">
+    <div class="font-semibold text-xl mb-4">Документы комплектации</div>
+
+    <p-table [value]="documents" [paginator]="true" [rows]="10" [responsiveLayout]="'scroll'">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Дата</th>
+                <th>Номер</th>
+                <th>Склад</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-doc>
+            <tr>
+                <td>{{ doc.documentDate }}</td>
+                <td>{{ doc.documentNumber }}</td>
+                <td>{{ getWarehouseLabel(doc.warehouseId) }}</td>
+                <td>
+                    <p-tag [value]="doc.posted ? 'Проведен' : 'Черновик'" [severity]="doc.posted ? 'success' : 'info'" />
+                </td>
+                <td>
+                    <p-button icon="pi pi-pencil" label="Открыть" [routerLink]="['/pages/assembly', doc.id]" />
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

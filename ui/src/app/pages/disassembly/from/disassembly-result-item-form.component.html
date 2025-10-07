@@ -1,0 +1,13 @@
+<div class="flex gap-4 items-end">
+    <p-autocomplete
+        [suggestions]="filteredProducts"
+        (completeMethod)="filterProducts($event)"
+        field="label"
+        formControlName="productId"
+        placeholder="Товар"
+        class="w-64"
+    />
+    <input type="number" formControlName="quantity" placeholder="Кол-во" class="p-inputtext w-32" />
+    <p-button label="Добавить" icon="pi pi-plus" (onClick)="submit()" />
+</div>
+

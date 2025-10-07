@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import by.delaidelo.tests.testworks.domain.Warehouse;
 
-public interface WarehouseRepositry extends JpaRepository<Warehouse, Long> {
+public interface WarehouseRepository extends JpaRepository<Warehouse, Long> {
     Page<Warehouse> findByTitleContainingIgnoreCase(String query, Pageable pageable);
 } 

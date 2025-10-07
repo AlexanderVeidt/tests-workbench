@@ -1,0 +1,30 @@
+<p-table [value]="documents" [loading]="loading" [paginator]="true" [rows]="10">
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Номер</th>
+            <th>Дата</th>
+            <th>Контрагент</th>
+            <th>Склад</th>
+            <th>Комментарий</th>
+            <th>Проведен</th>
+            <th>Действия</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-doc>
+        <tr>
+            <td>{{ doc.documentNumber }}</td>
+            <td>{{ doc.documentDate }}</td>
+            <td>{{ doc.contractorName }}</td>
+            <td>{{ doc.warehouseName }}</td>
+            <td>{{ doc.comment }}</td>
+            <td>
+                <p-tag [value]="doc.posted ? 'Да' : 'Нет'" [severity]="doc.posted ? 'success' : 'warning'"></p-tag>
+            </td>
+            <td>
+                <button pButton icon="pi pi-pencil" class="p-button-sm p-button-text"></button>
+                <button pButton icon="pi pi-trash" class="p-button-sm p-button-text" (click)="deleteDocument(doc.id!)"></button>
+                <button pButton icon="pi pi-pencil" class="p-button-sm p-button-text" [routerLink]="['/goods-receipt/from', doc.id]"></button>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

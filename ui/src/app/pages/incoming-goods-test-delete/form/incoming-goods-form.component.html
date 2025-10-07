@@ -1,0 +1,103 @@
+<div class="card">
+    <h2>Документ прихода ТМЦ</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="p-fluid p-formgrid p-grid">
+
+            <!-- Дата документа -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="documentDate">Дата документа</label>
+                <input id="documentDate" type="date" pInputText formControlName="documentDate" />
+            </div>
+
+            <!-- Номер документа -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="documentNumber">Номер документа</label>
+                <input id="documentNumber" type="text" pInputText formControlName="documentNumber" />
+            </div>
+
+            <!-- Контрагент -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="contractorId">Контрагент</label>
+                <p-autoComplete
+                    inputId="contractorId"
+                    formControlName="contractorId"
+                    [suggestions]="contractorSuggestions"
+                    (completeMethod)="searchContractors($event)"
+                    field="name"
+                    [dropdown]="true"
+                ></p-autoComplete>
+            </div>
+
+            <!-- Договор -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="contractId">Договор</label>
+                <p-autoComplete
+                    inputId="contractId"
+                    formControlName="contractId"
+                    [suggestions]="contractSuggestions"
+                    (completeMethod)="searchContracts($event)"
+                    field="number"
+                    [dropdown]="true"
+                ></p-autoComplete>
+            </div>
+
+            <!-- Склад -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="warehouseId">Склад</label>
+                <p-dropdown
+                    inputId="warehouseId"
+                    formControlName="warehouseId"
+                    [options]="warehouses"
+                    optionLabel="name"
+                    placeholder="Выберите склад"
+                ></p-dropdown>
+            </div>
+
+            <!-- Статус -->
+            <div class="p-field p-col-12 p-md-4">
+                <label for="posted">Проведён</label>
+                <p-checkbox inputId="posted" formControlName="posted" binary="true"></p-checkbox>
+            </div>
+        </div>
+
+        <!-- Таблица ТМЦ -->
+        <h3>Позиции ТМЦ</h3>
+        <p-table [value]="form.get('items')?.value" [scrollable]="true" scrollHeight="300px">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Наименование</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Сумма</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item let-i="rowIndex">
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.price }}</td>
+                    <td>{{ item.total }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+
+        <!-- Загрузка из файла -->
+        <div class="p-field">
+            <label for="upload">Загрузить из файла</label>
+            <p-fileUpload
+                name="incomingFile"
+                url="/api/incoming-goods/upload"
+                accept=".xlsx,.csv"
+                maxFileSize="1000000"
+                (onUpload)="handleUpload($event)"
+            ></p-fileUpload>
+        </div>
+
+        <!-- Кнопка сохранения -->
+        <div class="p-mt-3">
+            <button type="submit" pButton label="Сохранить" icon="pi pi-save"></button>
+        </div>
+    </form>
+</div>
+

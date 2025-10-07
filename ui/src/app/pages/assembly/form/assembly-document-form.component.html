@@ -1,0 +1,61 @@
+<div class="card">
+    <div class="font-semibold text-xl mb-4">Документ комплектации</div>
+
+    <form [formGroup]="form" class="grid gap-4">
+        <!-- 📅 Дата и номер -->
+        <div class="flex gap-4">
+            <input type="date" formControlName="documentDate" class="p-inputtext" />
+            <input pInputText formControlName="documentNumber" placeholder="Номер документа" />
+        </div>
+
+        <!-- 🏬 Склад -->
+        <div class="flex gap-4">
+            <p-autocomplete
+                [suggestions]="filteredWarehouses"
+                (completeMethod)="filterWarehouses($event)"
+                field="label"
+                formControlName="warehouseId"
+                placeholder="Склад"
+                class="w-64"
+            />
+        </div>
+
+        <!-- 📌 Статус -->
+        <div>
+            <p-tag
+                [value]="posted ? 'Проведен' : 'Черновик'"
+                [severity]="posted ? 'success' : 'info'"
+            ></p-tag>
+        </div>
+
+        <!-- 🧩 Компоненты -->
+        <div class="mt-4">
+            <div class="font-semibold mb-2">Компоненты</div>
+            <app-assembly-component-item-form (itemAdded)="addComponent($event)" [products]="products" />
+            <ul class="mt-2">
+                <li *ngFor="let item of form.get('components')?.value">
+                    {{ getProductLabel(item.productId) }} — {{ item.quantity }}
+                </li>
+            </ul>
+        </div>
+
+        <!-- 📦 Результаты -->
+        <div class="mt-4">
+            <div class="font-semibold mb-2">Результаты</div>
+            <app-assembly-result-item-form (itemAdded)="addResult($event)" [products]="products" />
+            <ul class="mt-2">
+                <li *ngFor="let item of form.get('results')?.value">
+                    {{ getProductLabel(item.productId) }} — {{ item.quantity }}
+                </li>
+            </ul>
+        </div>
+
+        <!-- ✅ Действия -->
+        <div class="flex gap-2 mt-4">
+            <p-button label="Сохранить" icon="pi pi-save" (onClick)="save()" />
+            <p-button label="Отмена" icon="pi pi-times" severity="secondary" (onClick)="cancel()" />
+            <p-button label="Провести" icon="pi pi-check" severity="success" (onClick)="post()" *ngIf="!posted" />
+            <p-button label="Отменить проведение" icon="pi pi-times" severity="danger" (onClick)="unpost()" *ngIf="posted" />
+        </div>
+    </form>
+</div>

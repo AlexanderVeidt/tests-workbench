@@ -29,6 +29,9 @@
 	<properties>
 		<java.version>21</java.version>
 		<mapstuct.version>1.6.3</mapstuct.version>
+		<lombok.version>1.18.30</lombok.version>
+		<spring-boot.configuration-processor.version>3.2.5</spring-boot.configuration-processor.version>
+		<hibernate.jpamodelgen.version>6.4.4.Final</hibernate.jpamodelgen.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -51,6 +54,16 @@
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-core</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-oauth2-jose</artifactId>
+			<version>6.1.0</version>
+		</dependency>
+
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -66,6 +79,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
@@ -82,22 +96,29 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-	</dependencies>
+		<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+    </dependencies>
 
 	<build>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.11.0</version>
 				<configuration>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.springframework.boot</groupId>
 							<artifactId>spring-boot-configuration-processor</artifactId>
+							<version>${spring-boot.configuration-processor.version}</version>
 						</path>
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
 						</path>
 						<path>
 							<groupId>org.projectlombok</groupId>
@@ -112,6 +133,7 @@
 						<path>
 				            <groupId>org.hibernate.orm</groupId>
             				<artifactId>hibernate-jpamodelgen</artifactId>
+							<version>${hibernate.jpamodelgen.version}</version>
 						</path>
 					</annotationProcessorPaths>
                     <compilerArgs>

@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="font-semibold text-xl mb-4">Документ внутреннего перемещения</div>
+
+    <form [formGroup]="form" class="grid gap-4">
+        <div class="flex gap-4">
+            <input type="date" formControlName="documentDate" class="p-inputtext" />
+
+            <input pInputText formControlName="documentNumber" placeholder="Номер документа" />
+        </div>
+
+        <div class="flex gap-4">
+            <p-autocomplete
+                [suggestions]="warehouses"
+                (completeMethod)="filterWarehouses($event)"
+                field="label"
+                [(ngModel)]="selectedWarehouse"
+                placeholder="Выберите склад"
+            />
+        </div>
+
+        <div>
+            <p-tag
+                [value]="posted ? 'Проведен' : 'Черновик'"
+                [severity]="posted ? 'success' : 'warning'"
+            ></p-tag>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+            <p-button label="Сохранить" icon="pi pi-save" (onClick)="save()" />
+            <p-button label="Отмена" icon="pi pi-times" severity="secondary" (onClick)="cancel()" />
+            <p-button label="Провести" icon="pi pi-check" severity="success" (onClick)="post()" *ngIf="!posted" />
+            <p-button label="Отменить проведение" icon="pi pi-times" severity="danger" (onClick)="unpost()" *ngIf="posted" />
+        </div>
+    </form>
+
+    <app-internal-transfer-item-list *ngIf="id" [documentId]="id"></app-internal-transfer-item-list>
+</div>
+

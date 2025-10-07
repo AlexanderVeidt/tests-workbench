@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="font-semibold text-xl mb-4">Приход ТМЦ</div>
+
+    <p-table [value]="documents"
+             [lazy]="true"
+             [paginator]="true"
+             [(rows)]="pageSize"
+             [(first)]="first"
+             [totalRecords]="totalRows"
+             [rowsPerPageOptions]="[10, 20, 50]"
+             (onLazyLoad)="loadData($event)">
+
+        <ng-template #caption>
+            <div class="flex gap-4">
+        <span class="grow flex">
+          <input class="grow" pInputText [(ngModel)]="query" placeholder="Поиск по номеру или контрагенту"
+                 (ngModelChange)="loadData({})">
+        </span>
+                <span>
+          <p-button icon="pi pi-plus" (onClick)="edit()" label="Добавить"></p-button>
+        </span>
+            </div>
+        </ng-template>
+
+        <ng-template #header>
+            <tr>
+                <th>#</th>
+                <th>Дата</th>
+                <th>Номер</th>
+                <th>Контрагент</th>
+                <th>Склад</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </ng-template>
+
+<!--        <ng-template #body let.doc>-->
+<!--        <ng-template #body let-doc>-->
+        <ng-template pTemplate="body" let-doc>
+            <tr>
+                <td>{{doc.id}}</td>
+                <td>{{doc.documentDate | date:'shortDate'}}</td>
+                <td>{{doc.documentNumber}}</td>
+                <td>{{doc.contractorName}}</td>
+                <td>{{doc.warehouseName}}</td>
+                <td>{{doc.totalAmount | number:'1.2-2'}}</td>
+                <td>
+          <span [ngClass]="{'text-green-600': doc.posted, 'text-gray-500': !doc.posted}">
+            {{doc.posted ? 'Проведён' : 'Черновик'}}
+          </span>
+                </td>
+                <td class="flex gap-2">
+                    <p-button icon="pi pi-pencil" (onClick)="edit(doc.id)" class="p-button-sm"></p-button>
+                    <p-button icon="pi pi-trash" (onClick)="delete(doc.id)" class="p-button-sm" severity="danger"></p-button>
+                    <p-button icon="pi pi-check" (onClick)="post(doc.id)" class="p-button-sm" *ngIf="!doc.posted"></p-button>
+                    <p-button icon="pi pi-times" (onClick)="cancel(doc.id)" class="p-button-sm" *ngIf="doc.posted"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+
+    </p-table>
+</div>
+

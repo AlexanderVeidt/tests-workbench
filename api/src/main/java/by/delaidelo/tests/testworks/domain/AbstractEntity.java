@@ -15,6 +15,10 @@ import lombok.Setter;
 @Getter
 @Setter
 public abstract class AbstractEntity extends BaseAbstractEntity {
+    @Override
+    public Long getId() {
+        return id;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

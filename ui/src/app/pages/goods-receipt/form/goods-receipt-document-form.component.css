@@ -1,0 +1,27 @@
+.form-container {
+    padding: 1rem;
+}
+
+.grid {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.col-6 {
+    flex: 1;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+
+.button-row {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+}
